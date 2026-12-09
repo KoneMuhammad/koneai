@@ -10,6 +10,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.rules.TemporaryFolder
 import java.io.File
 import org.junit.Assert.*
+import org.junit.Rule
 
 /**
  * Example local unit test, which will execute on the development machine (host).
@@ -17,14 +18,16 @@ import org.junit.Assert.*
  * See [testing documentation](http://d.android.com/tools/testing).
  */
 
-class HuggingFaceReturn1 {
-    lateinit var fakeFolder: TemporaryFolder
+class HuggingFaceTest {
+    @Rule
+    @JvmField
+    val fakeFolder = TemporaryFolder()
     lateinit var fakeFile: File
     lateinit var arrayofELements: Array<String?>
+
     @Before
     fun initializeThings(){
         val context = mockk<Context>(relaxed = true)
-        fakeFolder = TemporaryFolder()
          fakeFile = File(fakeFolder.root, modelName)
 
     }

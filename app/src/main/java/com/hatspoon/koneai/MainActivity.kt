@@ -43,9 +43,7 @@ class MainActivity : ComponentActivity() {
             arrayOf(intent.data?.getQueryParameter("code"), intent.data?.getQueryParameter("state"))
 
         hugging_face_get_token_download_model(array_of_values_back_from_hugging_face, fileSystemPath, lifecycleScope)
-
         }
-    //hoist work
     override fun onCreate(savedInstanceState: Bundle?) {
         var runtime: Engine? = null
 

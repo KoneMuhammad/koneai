@@ -15,10 +15,11 @@ import java.net.SocketException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 
-fun hugging_face_get_token_download_model(arrayOfString: Array<String?>,fileSystemPath: File, lifecycleScope: CoroutineScope) {
+fun hugging_face_get_token_download_model(arrayOfString: Array<String?>,fileSystemPath: File, lifecycleScope: CoroutineScope): Byte {
     val code = arrayOfString[0]
     if (code == null) {
         rejected_model_downlaod.value = true
+        return 0
     } else {
         lifecycleScope.launch {
             withContext(Dispatchers.IO) {
@@ -69,6 +70,7 @@ fun hugging_face_get_token_download_model(arrayOfString: Array<String?>,fileSyst
                 }
             }
             }
+        return 1
         }
 }
 
