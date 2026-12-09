@@ -33,7 +33,6 @@ class HuggingFaceTest {
         val context = mockk<Context>(relaxed = true)
          fakeFile = File(fakeFolder.root, modelName)
         changeableState = mutableStateOf(false)
-
     }
     @Test
     fun `input is null`() {
