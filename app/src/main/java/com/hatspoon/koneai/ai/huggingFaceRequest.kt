@@ -2,6 +2,7 @@ package com.hatspoon.koneai.ai
 
 import android.util.Log
 import androidx.compose.runtime.MutableState
+import com.hatspoon.koneai.ai.states.UserMachineInternetState
 import com.hatspoon.koneai.url_information_array
 import com.hatspoon.koneai.userInternetSTate
 import kotlinx.coroutines.CoroutineScope
@@ -43,6 +44,7 @@ fun hugging_face_get_token_download_model(arrayOfString: Array<String?>,fileSyst
                      bytesOutToStorage.write(buffer,0,bytesIn)
                      bytesIn = kernelBufferStream.read(buffer)
                  }
+
                  kernelBufferStream.close()
                  bytesOutToStorage.close()
 

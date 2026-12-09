@@ -35,14 +35,14 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.hatspoon.koneai.R
-import com.hatspoon.koneai.ai.ModelInMachineState
+import com.hatspoon.koneai.ai.states.ModelDownloadPhase
 import com.hatspoon.koneai.ai.screen.SearchScreen
 import com.hatspoon.koneai.ui.theme.appColors
 import kotlinx.coroutines.delay
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun opening_screen(controller: NavHostController, modelInMachineState: ModelInMachineState, HuggingFaceUri: String, rejected_model_downlaod: Boolean){
+fun opening_screen(controller: NavHostController, modelDownloadPhase: ModelDownloadPhase, HuggingFaceUri: String, rejected_model_downlaod: Boolean){
     val textFirst = remember {"shh no one can hear us\n" +
             "this is a local llm\n" +
             "only on your phone\n" +
@@ -51,12 +51,14 @@ fun opening_screen(controller: NavHostController, modelInMachineState: ModelInMa
         "you dont have\n" +
                 "a local model yet"
     }
+    // check before routing to the screen ie in nav
+    // then do navigations to each screen
     val openingScreenVisible by remember { mutableStateOf(true) }
     var isOpeningTextAnimationFinished by remember { mutableStateOf(true) }
     var visibleCount by remember { mutableIntStateOf(0) }
     val context = LocalContext.current
 
-    if (modelInMachineState == ModelInMachineState.MODEL_NOT_IN_STORAGE){
+    if (modelDownloadPhase == ModelDownloadPhase.NOT_PRESENT){
         Column(modifier = Modifier.fillMaxSize()
             .background(appColors.background_DarkMode),
             horizontalAlignment = Alignment.CenterHorizontally,

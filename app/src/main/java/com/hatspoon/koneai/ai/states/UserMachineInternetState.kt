@@ -1,4 +1,4 @@
-package com.hatspoon.koneai.ai
+package com.hatspoon.koneai.ai.states
 
 enum class UserMachineInternetState {
     HAS_INTERNET,

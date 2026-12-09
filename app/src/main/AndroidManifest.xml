@@ -21,8 +21,7 @@
                 <data
                     android:scheme="koneai"
                     android:host="oauth"
-                    android:path="/huggingface/comebackhere" />
-
+                    android:path="/huggingface/comebackhere"/>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
