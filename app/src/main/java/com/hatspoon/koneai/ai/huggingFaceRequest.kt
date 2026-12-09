@@ -1,7 +1,7 @@
 package com.hatspoon.koneai.ai
 
 import android.util.Log
-import com.hatspoon.koneai.rejected_model_downlaod
+import androidx.compose.runtime.MutableState
 import com.hatspoon.koneai.url_information_array
 import com.hatspoon.koneai.userInternetSTate
 import kotlinx.coroutines.CoroutineScope
@@ -15,10 +15,10 @@ import java.net.SocketException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 
-fun hugging_face_get_token_download_model(arrayOfString: Array<String?>,fileSystemPath: File, lifecycleScope: CoroutineScope): Byte {
+fun hugging_face_get_token_download_model(arrayOfString: Array<String?>,fileSystemPath: File, lifecycleScope: CoroutineScope, rejcetedModelDownload: MutableState<Boolean>): Byte {
     val code = arrayOfString[0]
     if (code == null) {
-        rejected_model_downlaod.value = true
+        rejcetedModelDownload.value = true
         return 0
     } else {
         lifecycleScope.launch {

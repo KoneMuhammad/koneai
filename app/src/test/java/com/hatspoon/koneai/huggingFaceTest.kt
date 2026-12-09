@@ -1,6 +1,8 @@
 package com.hatspoon.koneai
 
 import android.content.Context
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
 import com.hatspoon.koneai.ai.modelName
 import com.hatspoon.koneai.ai.hugging_face_get_token_download_model
 import org.junit.Test
@@ -24,11 +26,13 @@ class HuggingFaceTest {
     val fakeFolder = TemporaryFolder()
     lateinit var fakeFile: File
     lateinit var arrayofELements: Array<String?>
+    lateinit var changeableState: MutableState<Boolean>
 
     @Before
     fun initializeThings(){
         val context = mockk<Context>(relaxed = true)
          fakeFile = File(fakeFolder.root, modelName)
+        changeableState = mutableStateOf(false)
 
     }
     @Test
@@ -37,36 +41,8 @@ class HuggingFaceTest {
             val code: String? = null
             val state: String? = null
              arrayofELements = arrayOf(code, state)
-           val result =  hugging_face_get_token_download_model(arrayofELements,fakeFile, this)
-            assertEquals(0,result)
-        }
-    }
-    @Test
-    fun `input is text in string`() {
-        runTest {
-            val code: String? = null
-            val state: String? = null
-            arrayofELements = arrayOf(code, state)
-            hugging_face_get_token_download_model(arrayofELements, fakeFile, this)
-        }
-    }
-
-    @Test
-    fun `input is numbers in string`() {
-        runTest {
-        val code: String? = null
-        val state: String? = null
-        arrayofELements = arrayOf(code, state)
-        hugging_face_get_token_download_model(arrayofELements,fakeFile, this)
-        }
-    }
-    @Test
-    fun `input is short string`() {
-        runTest {
-            val code: String? = null
-            val state: String? = null
-            arrayofELements = arrayOf(code, state)
-            hugging_face_get_token_download_model(arrayofELements, fakeFile, this)
+           val result =  hugging_face_get_token_download_model(arrayofELements,fakeFile, this, changeableState)
+            assertEquals(0.toByte(),result)
         }
     }
 }

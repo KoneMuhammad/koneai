@@ -23,7 +23,6 @@ import java.security.MessageDigest
 import java.security.SecureRandom
 import java.util.UUID
 var modelInMachineState = mutableStateOf( ModelInMachineState.MODEL_NOT_IN_STORAGE )
-val rejected_model_downlaod = mutableStateOf(false)
 val random_code_verifier = Base64.encodeToString(ByteArray(32).also { SecureRandom().nextBytes(it) }, Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING)
 val state =  UUID.randomUUID().toString()
 //array represents the different chunks of text within the url, its an array to reduce memory usage
@@ -35,6 +34,7 @@ val url_information_array = arrayOf("889f8018-1edb-429b-99ba-5244df54710c","kone
 
 var userInternetSTate: UserMachineInternetState = UserMachineInternetState.HAS_INTERNET
 class MainActivity : ComponentActivity() {
+    val rejected_model_downlaod = mutableStateOf(false)
     val fileSystemPath by lazy { File(applicationContext.filesDir, modelName) }
 
     override fun onNewIntent(intent: Intent) {
@@ -42,7 +42,8 @@ class MainActivity : ComponentActivity() {
         val array_of_values_back_from_hugging_face =
             arrayOf(intent.data?.getQueryParameter("code"), intent.data?.getQueryParameter("state"))
 
-        hugging_face_get_token_download_model(array_of_values_back_from_hugging_face, fileSystemPath, lifecycleScope)
+        hugging_face_get_token_download_model(array_of_values_back_from_hugging_face, fileSystemPath, lifecycleScope, this.rejected_model_downlaod)
+
         }
     override fun onCreate(savedInstanceState: Bundle?) {
         var runtime: Engine? = null
