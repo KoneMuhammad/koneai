@@ -22,7 +22,7 @@ fun hugging_face_get_token_download_model(arrayOfString: Array<String?>,fileSyst
     } else {
         lifecycleScope.launch {
             withContext(Dispatchers.IO) {
-                val buffer = ByteArray(8 * 1024)
+                val buffer = ByteArray(10000 * 50000)
              try {
                val token =  network_object.getToken(
                      code = code,
@@ -35,12 +35,12 @@ fun hugging_face_get_token_download_model(arrayOfString: Array<String?>,fileSyst
                                                 auth = "Bearer $token",
                                                 file = modelName)
 
-                val kernelBufferStream = aiModel.byteStream()
+                 val kernelBufferStream = aiModel.byteStream()
                  var bytesIn = kernelBufferStream.read(buffer)
                  val bytesOutToStorage = fileSystemPath.outputStream()
                  while (bytesIn != -1){
                      bytesOutToStorage.write(buffer,0,bytesIn)
-                     bytesIn = aiModel.byteStream().read(buffer)
+                     bytesIn = kernelBufferStream.read(buffer)
                  }
                  kernelBufferStream.close()
                  bytesOutToStorage.close()
